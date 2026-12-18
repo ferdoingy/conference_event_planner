@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import "./TotalCost.css";
 
 const TotalCost = ({ totalCosts, ItemsDisplay }) => {
-  
+  // Suma de lo que cuesta el salón, el equipo audiovisual y las comidas
+  const total_amount = totalCosts.venue + totalCosts.av + totalCosts.meals;
 
   return (
     <div className="pricing-app">
@@ -12,12 +13,13 @@ const TotalCost = ({ totalCosts, ItemsDisplay }) => {
         </div>
         <div>
           <h2 id="pre_fee_cost_display" className="price">
-           
+            ${total_amount}
           </h2>
-         
-            <div>
-             
-            </div>
+
+          {/* Tabla con el detalle de lo que el usuario eligió */}
+          <div className="render_items">
+            <ItemsDisplay />
+          </div>
         </div>
       </div>
     </div>
@@ -25,3 +27,5 @@ const TotalCost = ({ totalCosts, ItemsDisplay }) => {
 };
 
 export default TotalCost;
+
+// 「FerV」
